@@ -123,13 +123,14 @@ docker run -e LOG_LEVEL='debug' -e HTTP_ADDR=':8080' -e HTTP_TLS_CERT_FILE_PATH=
   mocks are up to date, before opening a PR. A PR needs at least one approving review and a green
   CI run to merge.
 - PRs that Renovate labels `automerge` merge without a human, once the dependency review approved
-  them and Pre Merge is green: see [dependency-merge](https://github.com/scality/workflows/blob/v2.14.1/docs/dependency-merge.md) in scality/workflows. A PR leaves the automerge,
-  and then needs a code owner as any other PR, when it gets a commit not made by Renovate (a hand
-  fix, or the regenerated code that CI pushes itself), or when it changes the `go` or `toolchain`
-  line of a `go.mod`. To stop one, add the `no-automerge` label. To resume, remove it and re-run the
-  latest Code Review run of the PR, or only Pre Merge if the review already approved the current
-  commit. This works for a label a human added: a `no-automerge` set by Renovate means an update in
-  the PR is not eligible.
+  them and Pre Merge is green: see [dependency-merge](https://github.com/scality/workflows/blob/v2.14.1/docs/dependency-merge.md) in scality/workflows. A PR leaves the automerge, and then
+  needs a code owner as any other PR, when it gets a commit not made by Renovate (a hand fix, or the
+  regenerated code that CI pushes itself), or when it changes the `go` or `toolchain` line of a
+  `go.mod`. To stop one, add the `no-automerge` label. To resume, remove it and re-run the Code
+  Review run of the PR started by `pull_request_target`: the dependency review approves again. If
+  the label was added after the review approved the current commit, re-running Pre Merge is enough.
+  This works for a label a human added: a `no-automerge` set by Renovate means an update in the PR
+  is not eligible.
 
 ## Reporting issues
 
