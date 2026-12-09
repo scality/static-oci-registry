@@ -2,6 +2,11 @@ name: Kube tests
 
 on:
   workflow_call:
+    secrets:
+      ARTIFACTS_USER:
+        required: false
+      ARTIFACTS_PASSWORD:
+        required: false
 
 jobs:
   kube-test:

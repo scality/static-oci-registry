@@ -6,6 +6,11 @@ on:
       image_tag:
         required: true
         type: string
+    secrets:
+      ARTIFACTS_USER:
+        required: false
+      ARTIFACTS_PASSWORD:
+        required: false
 
 jobs:
   e2e-test:

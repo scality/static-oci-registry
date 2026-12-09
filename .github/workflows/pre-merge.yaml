@@ -10,7 +10,6 @@ on:
 jobs:
   build:
     uses: ./.github/workflows/build.yaml
-    secrets: inherit
     with:
       is-development: true
       is-latest: false
@@ -18,7 +17,7 @@ jobs:
 
   go-generated:
     # On a Renovate branch, pushes the regenerated mocks itself.
-    uses: scality/workflows/.github/workflows/go-generated.yaml@91aee0c99e53989728f014997d548d1222911847 # v2.14.1
+    uses: scality/workflows/.github/workflows/go-generated.yaml@8a64deedd83de49a16e1c87b2d125a7fa5d222cd # v2.15.0
     secrets:
       ACTIONS_APP_PRIVATE_KEY: ${{ secrets.ACTIONS_APP_PRIVATE_KEY }}
     with:
@@ -41,29 +40,39 @@ jobs:
 
   test-unit:
     uses: ./.github/workflows/test-unit.yaml
-    secrets: inherit
+    secrets:
+      ARTIFACTS_USER: ${{ secrets.ARTIFACTS_USER }}
+      ARTIFACTS_PASSWORD: ${{ secrets.ARTIFACTS_PASSWORD }}
 
   test-integration:
     uses: ./.github/workflows/test-integration.yaml
-    secrets: inherit
+    secrets:
+      ARTIFACTS_USER: ${{ secrets.ARTIFACTS_USER }}
+      ARTIFACTS_PASSWORD: ${{ secrets.ARTIFACTS_PASSWORD }}
 
   test-conformance:
     needs: build
     uses: ./.github/workflows/test-conformance.yaml
-    secrets: inherit
+    secrets:
+      ARTIFACTS_USER: ${{ secrets.ARTIFACTS_USER }}
+      ARTIFACTS_PASSWORD: ${{ secrets.ARTIFACTS_PASSWORD }}
     with:
       image_tag: ${{ needs.build.outputs.image_tag }}
 
   test-e2e:
     needs: build
     uses: ./.github/workflows/test-e2e.yaml
-    secrets: inherit
+    secrets:
+      ARTIFACTS_USER: ${{ secrets.ARTIFACTS_USER }}
+      ARTIFACTS_PASSWORD: ${{ secrets.ARTIFACTS_PASSWORD }}
     with:
       image_tag: ${{ needs.build.outputs.image_tag }}
 
   test-kube:
     uses: ./.github/workflows/test-kube.yaml
-    secrets: inherit
+    secrets:
+      ARTIFACTS_USER: ${{ secrets.ARTIFACTS_USER }}
+      ARTIFACTS_PASSWORD: ${{ secrets.ARTIFACTS_PASSWORD }}
 
   pre-merge:
     name: Pre Merge
