@@ -122,8 +122,11 @@ docker run -e LOG_LEVEL='debug' -e HTTP_ADDR=':8080' -e HTTP_TLS_CERT_FILE_PATH=
 - Make sure the unit tests (`make unit-test`) and `golangci-lint run` pass, and the generated
   mocks are up to date, before opening a PR. A PR needs at least one approving review and a green
   CI run to merge.
+- A workflow that calls another one maps each secret by name, never with `secrets: inherit`,
+  which would hand it every secret of the repository and the organization. The called workflow
+  declares what it reads under `workflow_call.secrets`.
 - PRs that Renovate labels `automerge` merge without a human, once the dependency review approved
-  them and Pre Merge is green: see [dependency-merge](https://github.com/scality/workflows/blob/v2.14.1/docs/dependency-merge.md) in scality/workflows. A PR leaves the automerge, and then
+  them and Pre Merge is green: see [dependency-merge](https://github.com/scality/workflows/blob/v2.15.0/docs/dependency-merge.md) in scality/workflows. A PR leaves the automerge, and then
   needs a code owner as any other PR, when it gets a commit not made by Renovate (a hand fix, or the
   regenerated code that CI pushes itself), or when it changes the `go` or `toolchain` line of a
   `go.mod`. To stop one, add the `no-automerge` label. To resume, remove it and re-run the Code
