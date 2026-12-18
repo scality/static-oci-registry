@@ -1,6 +1,6 @@
 module github.com/scality/static-oci-registry
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/fsnotify/fsnotify v1.10.1
@@ -85,7 +85,7 @@ require (
 	github.com/spf13/cobra v1.10.2 // indirect
 	github.com/spf13/pflag v1.0.10 // indirect
 	github.com/stretchr/objx v0.5.3 // indirect
-	github.com/vektra/mockery/v3 v3.9.1 // indirect
+	github.com/vektra/mockery/v3 v3.9.2 // indirect
 	github.com/x448/float16 v0.8.4 // indirect
 	github.com/xeipuuv/gojsonpointer v0.0.0-20190905194746-02993c407bfb // indirect
 	github.com/xeipuuv/gojsonreference v0.0.0-20180127040603-bd5ef7bd5415 // indirect
